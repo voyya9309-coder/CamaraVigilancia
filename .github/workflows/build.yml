@@ -1,4 +1,4 @@
-name: Compilar Vigilante (2 APK firmadas)
+name: Compilar CubaVuelos Radar
 
 on:
   push:
@@ -6,73 +6,60 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
-# ATENCION: este archivo lleva tu clave de firma. Usalo SOLO en un repositorio PRIVADO.
-# Si prefieres no dejarla aqui, crea los secretos KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS y KEY_PASSWORD
-# en Settings > Secrets > Actions: tienen prioridad sobre los valores de abajo.
-env:
-  KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || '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' }}
-  KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD || 'qRiqkAWRrsdZAcART9qI' }}
-  KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'apklis' }}
-  KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || 'qRiqkAWRrsdZAcART9qI' }}
+concurrency:
+  group: cubavuelos-radar
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Descomprimir Vigilante.zip y localizar el proyecto
+      - name: Comprobar secretos de firma
         run: |
-          set -e
-          ZIP=$(find . -maxdepth 2 -iname "Vigilante*.zip" -not -path "./.git/*" | head -n 1)
-          if [ -z "$ZIP" ]; then
-            ZIP=$(find . -maxdepth 2 -iname "*.zip" -not -path "./.git/*" | head -n 1)
-          fi
-          if [ -n "$ZIP" ]; then
-            echo "Descomprimiendo: $ZIP"
-            mkdir -p "$RUNNER_TEMP/proj"
-            unzip -q -o "$ZIP" -d "$RUNNER_TEMP/proj"
-            SRC="$RUNNER_TEMP/proj"
-          else
-            echo "No hay zip, usando los archivos del repositorio"
-            SRC=.
-          fi
-          SETTINGS=$(find "$SRC" -name settings.gradle.kts -not -path "*/.git/*" | head -n 1)
-          if [ -z "$SETTINGS" ]; then
-            echo "ERROR: no se encontro settings.gradle.kts. Archivos presentes:"
-            find . -not -path "./.git/*" | head -60
+          faltan=""
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then faltan="$faltan $v"; fi
+          done
+          if [ -n "$faltan" ]; then
+            echo "Faltan estos secretos en GitHub (Settings > Secrets and variables > Actions):$faltan"
             exit 1
           fi
-          DIR=$(dirname "$SETTINGS")
-          echo "Proyecto en: $DIR"
+          echo "Secretos de firma encontrados"
+
+      - name: Descomprimir proyecto.zip
+        run: |
+          set -e
+          if [ ! -f proyecto.zip ]; then
+            echo "No encuentro proyecto.zip en la raiz del repositorio"
+            exit 1
+          fi
+          rm -rf app_build
+          mkdir app_build
+          unzip -q -o proyecto.zip -d app_build
+          PJ=$(find app_build -maxdepth 3 -name package.json -not -path '*/node_modules/*' | head -n 1)
+          if [ -z "$PJ" ]; then
+            echo "El zip no contiene package.json"
+            exit 1
+          fi
+          DIR=$(dirname "$PJ")
+          echo "Proyecto en $DIR"
           echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
 
-      - name: Preparar modelo de reconocimiento facial
-        run: |
-          ASSETS="$PROJECT_DIR/app/src/main/assets"
-          mkdir -p "$ASSETS"
-          if [ -f face_model.tflite ]; then
-            cp face_model.tflite "$ASSETS/face_model.tflite"
-            echo "Usando face_model.tflite del repositorio"
-          else
-            for URL in \
-              "https://github.com/estebanuri/face_recognition/raw/master/android/app/src/main/assets/mobile_face_net.tflite" \
-              "https://github.com/MCarlomagno/FaceRecognitionAuth/raw/master/assets/mobilefacenet.tflite"; do
-              if curl -fsSL --retry 2 -o /tmp/face.tflite "$URL" && [ "$(stat -c%s /tmp/face.tflite)" -gt 500000 ]; then
-                cp /tmp/face.tflite "$ASSETS/face_model.tflite"
-                echo "Modelo descargado de $URL"
-                break
-              fi
-              rm -f /tmp/face.tflite
-            done
-          fi
-          if [ ! -f "$ASSETS/face_model.tflite" ]; then
-            echo "::warning::No se pudo obtener el modelo facial. El reconocimiento de rostros quedara desactivado (la deteccion sigue funcionando)."
-          fi
+      - name: Instalar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
       - name: Instalar Java 17
         uses: actions/setup-java@v4
@@ -80,54 +67,172 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Aceptar licencias del Android SDK
+      - name: Preparar Android SDK (licencias)
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           mkdir -p "$SDK/licenses"
           printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK/licenses/android-sdk-license"
           printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK/licenses/android-sdk-preview-license"
+          echo "Licencias aceptadas en $SDK"
 
-      - name: Instalar Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-
-      - name: Preparar la firma (tu keystore)
+      - name: Instalar dependencias (npm)
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null
+          npm install --no-audit --no-fund
+
+      - name: Crear proyecto Android (Capacitor)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -e
+          npx cap telemetry off || true
+          if [ -f icon.svg ]; then
+            cp -f icon.svg www/icon.svg
+          fi
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Generar iconos y pantalla de inicio desde icon.svg
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -e
+          if [ ! -f icon.svg ]; then
+            echo "No hay icon.svg, usando iconos por defecto"
+            exit 0
+          fi
+          sudo apt-get update -y > /dev/null
+          sudo apt-get install -y librsvg2-bin imagemagick > /dev/null
+          RES=android/app/src/main/res
+          grep -v 'id="bg"' icon.svg | sed 's|<g id="art">|<g id="art" transform="translate(256 256) scale(0.62) translate(-256 -256)">|' > /tmp/icon-fg.svg
+          sed 's/rx="112"/rx="256"/' icon.svg > /tmp/icon-round.svg
+          gen() {
+            d="$RES/mipmap-$1"
+            mkdir -p "$d"
+            rsvg-convert -w "$2" -h "$2" icon.svg -o "$d/ic_launcher.png"
+            rsvg-convert -w "$2" -h "$2" /tmp/icon-round.svg -o "$d/ic_launcher_round.png"
+            rsvg-convert -w "$3" -h "$3" /tmp/icon-fg.svg -o "$d/ic_launcher_foreground.png"
+          }
+          gen mdpi 48 108
+          gen hdpi 72 162
+          gen xhdpi 96 216
+          gen xxhdpi 144 324
+          gen xxxhdpi 192 432
+          mkdir -p "$RES/values" "$RES/mipmap-anydpi-v26"
+          cat > "$RES/values/ic_launcher_background.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#0B2B4F</color>
+          </resources>
+          XML
+          for n in ic_launcher ic_launcher_round; do
+            cat > "$RES/mipmap-anydpi-v26/$n.xml" <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          XML
+          done
+          rsvg-convert -w 512 -h 512 icon.svg -o /tmp/splash-logo.png || true
+          for f in $(find "$RES" -name 'splash.png'); do
+            dim=$(identify -format '%wx%h' "$f" || true)
+            w=${dim%x*}
+            if [ -n "$w" ]; then
+              convert -size "$dim" xc:'#0B1220' \( /tmp/splash-logo.png -resize "$((w / 3))x" \) -gravity center -composite "$f" || true
+            fi
+          done
+          python3 - <<'PY'
+          import re
+          p = 'android/app/src/main/res/values/styles.xml'
+          try:
+              s = open(p, encoding='utf-8').read()
+              if 'statusBarColor' not in s:
+                  s = re.sub(r'(<style name="AppTheme\.NoActionBar"[^>]*>)',
+                             r'\1\n        <item name="android:statusBarColor">#0B1220</item>\n        <item name="android:navigationBarColor">#0B1220</item>', s, count=1)
+                  open(p, 'w', encoding='utf-8').write(s)
+              print('estilos actualizados')
+          except Exception as e:
+              print('estilos omitidos:', e)
+          PY
+
+      - name: Sincronizar Capacitor
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          npx cap sync android
+
+      - name: Configurar firma fija y version en build.gradle
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          set -e
+          echo "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/release.jks"
           echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-          echo "Keystore valido"
+          if ! keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "La keystore no abre con KEYSTORE_PASSWORD y KEY_ALIAS. Revisa los secretos."
+            exit 1
+          fi
+          echo "SHA-1 de tu firma:"
+          keytool -list -v -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" 2>/dev/null | grep -E "SHA1|SHA-1" || true
+          cat >> android/app/build.gradle <<'GRADLE'
 
-      - name: Compilar las 2 APK (moderno y antiguo)
-        run: gradle -p "$PROJECT_DIR" assembleModernoRelease assembleAntiguoRelease --no-daemon --stacktrace
+          // ---- Firma fija y version (anadido por el workflow) ----
+          android {
+              defaultConfig {
+                  versionCode Integer.parseInt(System.getenv("VERSION_CODE") ?: "1")
+                  versionName "1.0." + (System.getenv("VERSION_CODE") ?: "1")
+              }
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv("KEYSTORE_PATH"))
+                      storePassword System.getenv("KEYSTORE_PASSWORD")
+                      keyAlias System.getenv("KEY_ALIAS")
+                      keyPassword System.getenv("KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+                  debug {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          GRADLE
+          echo "build.gradle listo para firmar con tu keystore"
 
-      - name: Comprobar que el icono está dentro del proyecto
+      - name: Compilar APK firmado
+        working-directory: ${{ env.PROJECT_DIR }}/android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
         run: |
-          for f in app/src/main/res/mipmap-xxxhdpi/ic_launcher.png app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/drawable-nodpi/ic_launcher_fg.png; do
-            if [ ! -f "$PROJECT_DIR/$f" ]; then echo "ERROR: falta el icono $f dentro del zip"; exit 1; fi
-          done
-          echo "Icono presente en el proyecto"
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
-      - name: Verificar firma, icono y renombrar
+      - name: Verificar firma y preparar APK
         run: |
-          mkdir -p "$RUNNER_TEMP/out"
-          cp "$PROJECT_DIR"/app/build/outputs/apk/moderno/release/*.apk "$RUNNER_TEMP/out/Vigilante-moderno-Android8+.apk"
-          cp "$PROJECT_DIR"/app/build/outputs/apk/antiguo/release/*.apk "$RUNNER_TEMP/out/Vigilante-antiguo-Android5+.apk"
-          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
-          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)
-          for f in "$RUNNER_TEMP"/out/*.apk; do
-            echo "== $f"
-            "$APKSIGNER" verify --print-certs "$f" | head -n 3
-            "$AAPT2" dump badging "$f" | grep -E "^application-icon-640|^application:" | head -n 2
-            if ! "$AAPT2" dump badging "$f" | grep -q "application-icon"; then echo "ERROR: la APK no trae icono"; exit 1; fi
-          done
-          echo "OUT_DIR=$RUNNER_TEMP/out" >> "$GITHUB_ENV"
+          set -e
+          APK=$(find "$PROJECT_DIR/android/app/build/outputs/apk/release" -name '*.apk' | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "No se genero ningun APK"
+            exit 1
+          fi
+          APKSIGNER=$(ls -1 "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --print-certs "$APK" | grep -E "SHA-1|SHA-256" || true
+          cp "$APK" CubaVuelos-Radar.apk
+          ls -la CubaVuelos-Radar.apk
 
-      - name: Subir APK firmadas
+      - name: Publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: radar-${{ github.run_number }}
+          name: CubaVuelos Radar #${{ github.run_number }}
+          body: APK firmado con tu keystore. Descargalo y abrelo en el telefono.
+          files: CubaVuelos-Radar.apk
+
+      - name: Subir tambien como Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Vigilante-APK-firmadas
-          path: ${{ env.OUT_DIR }}/*.apk
+          name: CubaVuelos-Radar-apk
+          path: CubaVuelos-Radar.apk
           if-no-files-found: error
