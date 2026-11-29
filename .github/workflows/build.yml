@@ -103,15 +103,25 @@ jobs:
       - name: Compilar las 2 APK (moderno y antiguo)
         run: gradle -p "$PROJECT_DIR" assembleModernoRelease assembleAntiguoRelease --no-daemon --stacktrace
 
-      - name: Verificar firma y renombrar
+      - name: Comprobar que el icono está dentro del proyecto
+        run: |
+          for f in app/src/main/res/mipmap-xxxhdpi/ic_launcher.png app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml app/src/main/res/drawable-nodpi/ic_launcher_fg.png; do
+            if [ ! -f "$PROJECT_DIR/$f" ]; then echo "ERROR: falta el icono $f dentro del zip"; exit 1; fi
+          done
+          echo "Icono presente en el proyecto"
+
+      - name: Verificar firma, icono y renombrar
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           cp "$PROJECT_DIR"/app/build/outputs/apk/moderno/release/*.apk "$RUNNER_TEMP/out/Vigilante-moderno-Android8+.apk"
           cp "$PROJECT_DIR"/app/build/outputs/apk/antiguo/release/*.apk "$RUNNER_TEMP/out/Vigilante-antiguo-Android5+.apk"
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -n 1)
           for f in "$RUNNER_TEMP"/out/*.apk; do
             echo "== $f"
             "$APKSIGNER" verify --print-certs "$f" | head -n 3
+            "$AAPT2" dump badging "$f" | grep -E "^application-icon-640|^application:" | head -n 2
+            if ! "$AAPT2" dump badging "$f" | grep -q "application-icon"; then echo "ERROR: la APK no trae icono"; exit 1; fi
           done
           echo "OUT_DIR=$RUNNER_TEMP/out" >> "$GITHUB_ENV"
 
